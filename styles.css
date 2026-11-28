@@ -1,0 +1,339 @@
+body {
+    margin: 0;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: #212035;
+    color: white;
+}
+
+main {
+    padding: 20px;
+}
+
+main a {
+    color: #857eff;
+    text-decoration: none;
+}
+
+nav {
+    background-color: #15151e;
+    display: flex;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+}
+
+nav a:hover {
+    background-color: #34324f;
+}
+
+.page-desc h4{
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.berry-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    justify-content: center;
+}
+
+.berry-card {
+    width: 250px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    min-height: 150px;
+
+    background-color: #34324f;
+
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,.2);
+
+    transition: transform .2s;
+}
+
+.berry-card p {
+    text-align: center;
+}
+
+.berry-card h3 {
+    text-align: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.berry-card input[type="checkbox"] {
+    text-align: center;
+}
+
+.berry-card:hover {
+    transform: translateY(-5px);
+    z-index: 1000;
+}
+
+.berry-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    background-color: #29273d;
+
+    border-radius: 8px;
+
+    padding: 8px;
+
+    margin-top: auto;
+
+    font-weight: bold;
+}
+
+.berry-checkbox input {
+    accent-color: #7ed957;
+}
+
+.berry-card:has(input:checked) {
+    border-color: #7ed957;
+
+    box-shadow:
+        0 0 15px #7ed957;
+
+    background-color: #3d4f3a;
+}
+
+.image-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+
+.berry-image {
+    width: 75px;
+    height: 75px;
+
+    image-rendering: pixelated;
+}
+
+.tooltip {
+    display: none;
+}
+
+.flavor-list {
+    display: grid;
+    grid-template-columns: 80px auto;
+    row-gap: 2px;
+}
+
+#global-tooltip {
+
+    position: fixed;
+
+    display: none;
+
+    max-width: 300px;
+
+    background-color: black;
+
+    color: white;
+
+    padding: 10px;
+
+    border-radius: 5px;
+
+    z-index: 9999;
+
+    pointer-events: none;
+}
+
+
+.percent {
+    color: #FCFC54;
+    font-weight: bold;
+}
+
+.stat {
+    color: #FCA800;
+    font-weight: bold;
+}
+
+.multiplier {
+    color: #54FC54;
+    font-weight: bold;
+}
+
+.type {
+    color: #DF9302;
+    font-weight: bold;
+}
+
+.egg-group {
+    color: #FCA800;
+    font-weight: bold;
+}
+
+.bitter {
+    color: #76C769;
+    font-weight: bold;
+}
+
+.sweet {
+    color: #F37BC6;
+    font-weight: bold;
+}
+
+.spicy {
+    color: #F7785D;
+    font-weight: bold;
+}
+
+.sour{
+    color: #F0D164;
+    font-weight: bold;
+}
+
+.dry {
+    color: #64ADF0;
+    font-weight: bold;
+}
+
+.mutation-parent {
+    color: #FCFC54;
+    font-weight: bold;
+}
+
+.filter-bar {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    justify-content: center;
+
+    margin-bottom: 20px;
+}
+
+.filter-button {
+
+    background-color: #34324f;
+
+    color: white;
+
+    border: 2px solid #4f4c79;
+
+    border-radius: 20px;
+
+    padding: 8px 16px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.filter-button:hover {
+
+    background-color: #49456d;
+
+    border-color: #857eff;
+
+    transform: translateY(-2px);
+}
+
+.filter-button.active {
+    background-color: #857eff;
+    border-color: #b0a7ff;
+    color: white;
+}
+
+.sort-button.active {
+    background-color: #7ed957;
+    border-color: #b9ff8e;
+    color: black;
+}
+
+.sort-button {
+
+    background-color: #34324f;
+
+    color: white;
+
+    border: 2px solid #4f4c79;
+
+    border-radius: 8px;
+
+    padding: 8px 16px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.sort-button:hover {
+
+    background-color: #49456d;
+
+    border-color: #857eff;
+
+    transform: translateY(-2px);
+}
+
+.sort-button.active {
+
+    background-color: #857eff;
+
+    border-color: #b0a7ff;
+
+    color: white;
+}
+
+.category-button {
+
+    background-color: #34324f;
+
+    color: white;
+
+    border: 2px solid #4f4c79;
+
+    border-radius: 8px;
+
+    padding: 8px 16px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.category-button:hover {
+
+    background-color: #49456d;
+
+    border-color: #857eff;
+
+    transform: translateY(-2px);
+}
+
+.category-button.active {
+
+        background-color: #857eff;
+
+    border-color: #b0a7ff;
+
+    color: white;
+}

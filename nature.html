@@ -1,0 +1,133 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Natures | Berries Checklist | Cobblemon</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="images/Pinap_Berry.png" />
+  </head>
+
+  <body>
+    <header>
+      <nav title="Nav Bar">
+        <a href="index.html" title="All the Berries!">Home</a>
+        <a href="stat.html" title="Berries that involve stats">Stats</a>
+        <a href="nature.html" title="Berries that attract specific Natures"
+          >Natures</a
+        >
+        <a href="types.html" title="Berries that attract specific types"
+          >Types</a
+        >
+        <a href="eggs.html" title="Berries that attract specific egg groups"
+          >Egg groups</a
+        >
+        <a href="flavors.html" title="Berries categorized by Flavors"
+          >Flavors</a
+        >
+        <a href="misc.html" title="Miscellaneous Page">Miscellaneous</a>
+        <a href="mutations.html" title="Mutations Guide and Checklist"
+          >Mutations</a
+        >
+      </nav>
+    </header>
+    <main>
+      <h1>Natures</h1>
+
+      <p>View berries that attract specific natures.</p>
+
+      <div class="filter-bar">
+        <button
+          class="filter-button active"
+          onclick="
+            filterNature('all');
+            setActiveFilter(this);
+          "
+        >
+          All
+        </button>
+
+        <button
+          class="filter-button"
+          onclick="
+            filterNature('Attack');
+            setActiveFilter(this);
+          "
+        >
+          Attack
+        </button>
+
+        <button
+          class="filter-button"
+          onclick="
+            filterNature('Defense');
+            setActiveFilter(this);
+          "
+        >
+          Defense
+        </button>
+
+        <button
+          class="filter-button"
+          onclick="
+            filterNature('Sp. Atk');
+            setActiveFilter(this);
+          "
+        >
+          Sp. Atk
+        </button>
+
+        <button
+          class="filter-button"
+          onclick="
+            filterNature('Sp. Def');
+            setActiveFilter(this);
+          "
+        >
+          Sp. Def
+        </button>
+
+        <button
+          class="filter-button"
+          onclick="
+            filterNature('Speed');
+            setActiveFilter(this);
+          "
+        >
+          Speed
+        </button>
+      </div>
+
+      <br />
+      <div class="filter-bar">
+        <button
+          class="sort-button active"
+          onclick="
+            sortNatureBerries('desc');
+            setActiveSort(this);
+          "
+        >
+          Highest %
+        </button>
+
+        <button
+          class="sort-button"
+          onclick="
+            sortNatureBerries('asc');
+            setActiveSort(this);
+          "
+        >
+          Lowest %
+        </button>
+      </div>
+
+
+      <hr />
+      <br />
+      <div id="berry-container" class="berry-container"></div>
+
+      <div id="berry-container" class="berry-container"></div>
+    </main>
+    <script src="berries.js"></script>
+    <script src="script.js"></script>
+    <script src="natures.js"></script>
+  </body>
+</html>
