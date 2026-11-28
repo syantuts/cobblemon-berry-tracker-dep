@@ -413,7 +413,8 @@ const berries = [
         parents: [
             "Watmel Berry",
             "Chilan Berry"
-        ]
+        ],
+        mulch: "Peat"
     }
     },
 

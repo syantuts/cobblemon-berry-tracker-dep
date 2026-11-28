@@ -1,6 +1,4 @@
-function renderMutationDescription(
-    berry
-)
+function renderMutationDescription(berry)
 {
     if (!berry.mutation)
     {
@@ -16,8 +14,20 @@ function renderMutationDescription(
             )
             .join(" + ");
 
+    const mulch =
+    `<span class="mutation-mulch">${berry.mutation.mulch}</span>`;
+
     return `
-        Plant ${parents}
+        <div class="mutation-description">
+            <div class="mutation-parents">
+                ${parents}
+            </div>
+
+            <div class="mutation-mulch-container">
+                <h3>Preferred Mulch</h3>
+                <p>${mulch}</p>
+            </div>
+        </div>
     `;
 }
 
