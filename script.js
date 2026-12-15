@@ -571,6 +571,53 @@ function positionTooltip(
         top + "px";
 }
 
+function searchBerries()
+{
+    const searchInput =
+        document.getElementById(
+            "berry-search"
+        );
+
+    if (!searchInput)
+    {
+        return;
+    }
+
+    const searchTerm =
+        searchInput.value
+            .toLowerCase()
+            .trim();
+
+    const cards =
+        document.querySelectorAll(
+            ".berry-card"
+        );
+
+    cards.forEach(
+        card =>
+        {
+            const searchableText =
+                card.textContent
+                    .toLowerCase();
+
+            if (
+                searchableText.includes(
+                    searchTerm
+                )
+            )
+            {
+                card.style.display =
+                    "";
+            }
+            else
+            {
+                card.style.display =
+                    "none";
+            }
+        }
+    );
+}
+
 // =====================
 // Startup
 // =====================

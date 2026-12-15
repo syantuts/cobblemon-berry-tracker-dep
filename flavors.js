@@ -96,6 +96,16 @@ function renderFlavorBerries(
                                 ${berry.description}
                             </p>
 
+                            <h4>
+                                Bait Info
+                            </h4>
+
+                            <p>
+                                ${renderBait(
+                                    berry.bait
+                                )}
+                            </p >
+
                         </div>
 
                     </div>

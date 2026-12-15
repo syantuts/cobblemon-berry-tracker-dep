@@ -64,13 +64,11 @@ function renderNatureBerries(
                             </div>
 
                             <h4>
-                                Bait Info
+                                Description
                             </h4>
 
                             <p>
-                                ${renderBait(
-                                    berry.bait
-                                )}
+                                ${berry.description}
                             </p>
 
                         </div>

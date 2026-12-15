@@ -111,7 +111,15 @@
 
 
       <hr />
-      <br />
+      <div class="search-container">
+        <input
+          type="text"
+          id="berry-search"
+          class="search-bar"
+          placeholder="Search berries by name, bait info, flavors..."
+          oninput="searchBerries()"
+        />
+      </div>
       <div id="berry-container" class="berry-container"></div>
 
       <div id="global-tooltip"></div>

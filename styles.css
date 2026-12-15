@@ -435,3 +435,49 @@ nav a:hover {
 .mutation-mulch {
     color: #FCFC54;
 }
+
+.search-container {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin: 20px 0;
+}
+
+.search-bar {
+
+    width: 95%;
+
+    max-width: 95%;
+
+    background-color: #34324f;
+
+    color: white;
+
+    border: 2px solid #4f4c79;
+
+    border-radius: 20px;
+
+    padding: 10px 15px;
+
+    font-size: 16px;
+
+    transition: 0.2s;
+}
+
+.search-bar::placeholder {
+
+    color: #b0a7ff;
+}
+
+.search-bar:focus {
+
+    outline: none;
+
+    border-color: #857eff;
+
+    box-shadow:
+        0 0 10px
+        rgba(133,126,255,.5);
+}

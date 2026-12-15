@@ -71,15 +71,11 @@ function renderStatBerries(
                             </div>
 
                             <h4>
-                                Bait Info
+                                Description
                             </h4>
 
                             <p>
-
-                                ${renderBait(
-                                    berry.bait
-                                )}
-
+                                ${berry.description}
                             </p>
 
                         </div>
@@ -118,6 +114,9 @@ function filterStat(
     stat
 )
 {
+    currentStat =
+        stat;
+
     let filtered =
         [...statBerries];
 
@@ -207,7 +206,9 @@ function filterStatCategory(
     currentCategory =
         category;
 
-    filterStat("all");
+    filterStat(
+        currentStat
+    );
 }
 
 function sortStatBerries(
