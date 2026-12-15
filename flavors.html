@@ -1,27 +1,134 @@
 <!doctype html>
 <html>
   <head>
-    <title>Berries Checklist | Cobblemon</title>
+    <title>Flavors | Berries Checklist | Cobblemon</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/png" href="images/Mago_Berry.png" />
   </head>
 
   <body>
     <header>
-       <nav title="Nav Bar">
-            <a href="index.html" title="All the Berries!">Home</a>
-            <a href="stat.html" title="Berries that involve stats">Stats</a>
-            <a href="nature.html" title="Berries that attract specific Natures">Natures</a>
-            <a href="types.html" title="Berries that attract specific types">Types</a>
-            <a href="eggs.html" title="Berries that attract specific egg groups">Egg groups</a>
-            <a href="flavors.html" title="Berries categorized by Flavors">Flavors</a>
-            <a href="misc.html" title="Miscellaneous Page">Miscellaneous</a>
-            <a href="mutations.html" title="Mutations Guide and Checklist">Mutations</a>
-        </nav>
+      <nav title="Nav Bar">
+        <a href="index.html" title="All the Berries!">Home</a>
+        <a href="stat.html" title="Berries that involve stats">Stats</a>
+        <a href="nature.html" title="Berries that attract specific Natures"
+          >Natures</a
+        >
+        <a href="types.html" title="Berries that attract specific types"
+          >Types</a
+        >
+        <a href="eggs.html" title="Berries that attract specific egg groups"
+          >Egg groups</a
+        >
+        <a href="flavors.html" title="Berries categorized by Flavors"
+          >Flavors</a
+        >
+        <a href="misc.html" title="Miscellaneous Page">Miscellaneous</a>
+        <a href="mutations.html" title="Mutations Guide and Checklist"
+          >Mutations</a
+        >
+      </nav>
     </header>
     <main>
+      <h1>Flavor Berries</h1>
+
+      <p>Browse berries by their flavor values.</p>
+      <div class="filter-bar">
+        <button
+          class="filter-button active"
+          onclick="
+            filterFlavor('all');
+            setActiveFilter(this);
+          "
+        >
+          All
+        </button>
+
+        <button
+          class="filter-button"
+          onclick="
+            filterFlavor('spicy');
+            setActiveFilter(this);
+          "
+        >
+          Spicy
+        </button>
+
+        <button
+          class="filter-button"
+          onclick="
+            filterFlavor('dry');
+            setActiveFilter(this);
+          "
+        >
+          Dry
+        </button>
+
+        <button
+          class="filter-button"
+          onclick="
+            filterFlavor('sweet');
+            setActiveFilter(this);
+          "
+        >
+          Sweet
+        </button>
+
+        <button
+          class="filter-button"
+          onclick="
+            filterFlavor('bitter');
+            setActiveFilter(this);
+          "
+        >
+          Bitter
+        </button>
+
+        <button
+          class="filter-button"
+          onclick="
+            filterFlavor('sour');
+            setActiveFilter(this);
+          "
+        >
+          Sour
+        </button>
+      </div>
+
+      <br />
+
+      <div class="filter-bar">
+        <button
+          class="sort-button active"
+          onclick="
+            sortFlavors('desc');
+            setActiveSort(this);
+          "
+        >
+          Highest Value
+        </button>
+
+        <button
+          class="sort-button"
+          onclick="
+            sortFlavors('asc');
+            setActiveSort(this);
+          "
+        >
+          Lowest Value
+        </button>
+      </div>
+
+      <hr>
+      </br>
+
+
       <div id="berry-container" class="berry-container"></div>
+
+      <div id="global-tooltip"></div>
     </main>
     <script src="berries.js"></script>
     <script src="script.js"></script>
+    <script src="flavors.js"></script>
   </body>
 </html>
