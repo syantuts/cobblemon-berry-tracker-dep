@@ -410,12 +410,15 @@ const berries = [
         },
         
         mutation: {
-        parents: [
-            "Watmel Berry",
-            "Chilan Berry"
-        ],
-        mulch: "Peat"
-    }
+            parents: [
+                "Watmel Berry",
+                "Chilan Berry"
+            ],
+             mulch: {
+                name: "Peat Mulch",
+                image: "images/Peat_Mulch.png"
+            } 
+        }
     },
 
     {
@@ -1092,6 +1095,18 @@ const berries = [
             category: "Nature",
             target: "Attack",
             chance: 50,
+        },
+
+        mutation: {
+            parents: [
+                "Persim Berry",
+                "Cheri Berry"
+            ],
+            
+            mulch: {
+                name: "Loamy Mulch",
+                image: "images/Loamy_Mulch.png"
+            } 
         }
     },
 

@@ -377,3 +377,11 @@ nav a:hover {
 .mutation-mulch {
     color: #FCFC54;
 }
+
+.mutation-mulch-container h4 {
+    margin-bottom: 5px;
+}
+
+.mutation-mulch-container p {
+    margin-top: 0;
+}

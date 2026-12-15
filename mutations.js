@@ -1,4 +1,6 @@
-function renderMutationDescription(berry)
+function renderMutationDescription(
+    berry
+)
 {
     if (!berry.mutation)
     {
@@ -8,27 +10,128 @@ function renderMutationDescription(berry)
     }
 
     const parents =
-        berry.mutation.parents
-            .map(parent =>
-                `<span class="mutation-parent">${parent}</span>`
-            )
-            .join(" + ");
+    berry.mutation.parents
+        .map(parent =>
+        {
+            const parentBerry =
+                berries.find(
+                    berry =>
+                        berry.name === parent
+                );
+
+            const image =
+                parentBerry
+                    ? parentBerry.image
+                    : "";
+
+            return `
+                <span
+                    class="mutation-parent"
+                    data-image="${image}"
+                    data-name="${parent}">
+                    ${parent}
+                </span>
+            `;
+        })
+        .join(" + ");
 
     const mulch =
-    `<span class="mutation-mulch">${berry.mutation.mulch}</span>`;
+        `
+        <span
+            class="mutation-mulch"
+            data-image="${berry.mutation.mulch.image}"
+            data-name="${berry.mutation.mulch.name}">
+            ${berry.mutation.mulch.name}
+        </span>
+        `;
 
     return `
         <div class="mutation-description">
+
             <div class="mutation-parents">
                 ${parents}
             </div>
 
             <div class="mutation-mulch-container">
-                <h3>Preferred Mulch</h3>
+
+                <h4>Preferred Mulch</h4>
                 <p>${mulch}</p>
+
             </div>
+
         </div>
     `;
+}
+
+function setupMutationPreviews()
+{
+    const globalTooltip =
+        document.getElementById(
+            "global-tooltip"
+        );
+
+    const items =
+        document.querySelectorAll(
+            ".mutation-parent, .mutation-mulch"
+        );
+
+    items.forEach(item =>
+    {
+        item.addEventListener(
+            "mouseenter",
+            () =>
+            {
+                const name =
+                    item.dataset.name;
+
+                const image =
+                    item.dataset.image;
+
+                globalTooltip.innerHTML = `
+                    <div style="text-align:center;">
+
+                        <img
+                            src="${image}"
+                            alt="${name}"
+                            style="
+                                width:75px;
+                                height:75px;
+                                image-rendering:pixelated;
+                            ">
+
+                        <p>
+                            ${name}
+                        </p>
+
+                    </div>
+                `;
+
+                globalTooltip.style.display =
+                    "block";
+            }
+        );
+
+        item.addEventListener(
+            "mouseleave",
+            () =>
+            {
+                globalTooltip.style.display =
+                    "none";
+            }
+        );
+
+        item.addEventListener(
+            "mousemove",
+            event =>
+            {
+                positionTooltip(
+                    globalTooltip,
+                    event.clientX,
+                    event.clientY
+                );
+            }
+        );
+    });
 }
 
 function renderMutationBerries(
@@ -118,6 +221,8 @@ function renderMutationBerries(
     setupCheckboxes();
 
     setupTooltips();
+
+    setupMutationPreviews();
 }
 
 const mutationBerries =
