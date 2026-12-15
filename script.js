@@ -618,6 +618,39 @@ function searchBerries()
     );
 }
 
+function clearAllProgress()
+{
+    const confirmed =
+        confirm(
+            "Are you sure you want to clear all obtained berry progress? This cannot be undone."
+        );
+
+    if (!confirmed)
+    {
+        return;
+    }
+
+    document
+        .querySelectorAll(
+            ".berry-checkbox-input"
+        )
+        .forEach(
+            checkbox =>
+            {
+                localStorage.removeItem(
+                    checkbox.id
+                );
+
+                checkbox.checked =
+                    false;
+            }
+        );
+
+    alert(
+        "All berry progress has been cleared."
+    );
+}
+
 // =====================
 // Startup
 // =====================

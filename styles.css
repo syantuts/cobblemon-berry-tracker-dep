@@ -481,3 +481,51 @@ nav a:hover {
         0 0 10px
         rgba(133,126,255,.5);
 }
+
+.clear-container {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin: 30px 0;
+}
+
+.clear-button {
+
+    width: 95%;
+    
+    max-width: 95%;
+
+    background-color: #4a2435;
+
+    color: white;
+
+    border: 2px solid #a94462;
+
+    border-radius: 10px;
+
+    padding: 10px 20px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.clear-button:hover {
+
+    background-color: #6b324b;
+
+    border-color: #dc6e97;
+
+    transform: translateY(-2px);
+}
+
+.clear-button:active {
+
+    transform: translateY(0);
+}
