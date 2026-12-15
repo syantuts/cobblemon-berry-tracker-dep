@@ -7,29 +7,19 @@ const natureOrder = [
 ];
 
 const natureBerries =
-    berries
-        .filter(
-            berry =>
-                berry.bait &&
-                berry.bait.category &&
-                berry.bait.category.toLowerCase() ===
-                "nature"
-        )
-        .sort(
-            (a, b) =>
-                natureOrder.indexOf(
-                    a.bait.target
-                ) -
-                natureOrder.indexOf(
-                    b.bait.target
-                )
-        );
+    berries.filter(
+        berry =>
+            berry.bait &&
+            berry.bait.category &&
+            berry.bait.category.toLowerCase() ===
+            "nature"
+    );
 
 let currentNatureBerries =
     [...natureBerries];
 
 let currentSortOrder =
-    "nature";
+    "desc";
 
 function renderNatureBerries(
     berriesToRender
@@ -136,20 +126,9 @@ function filterNature(
             );
     }
 
-    if (
-        currentSortOrder === "nature"
-    )
-    {
-        renderNatureBerries(
-            currentNatureBerries
-        );
-    }
-    else
-    {
-        sortNatureBerries(
-            currentSortOrder
-        );
-    }
+    sortNatureBerries(
+        currentSortOrder
+    );
 }
 
 function sortNatureBerries(
@@ -224,6 +203,6 @@ function setActiveSort(
     );
 }
 
-renderNatureBerries(
-    natureBerries
+sortNatureBerries(
+    "desc"
 );
