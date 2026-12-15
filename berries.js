@@ -20,6 +20,17 @@ const berries = [
             category: "EV",
             target: "HP",
             chance: 100
+        },
+
+        mutation: {
+            parents: [
+                "Sitrus Berry",
+                "Haban Berry"
+            ],
+             mulch: {
+                name: "Peat Mulch",
+                image: "images/Peat_Mulch.png"
+            } 
         }
     },
 
@@ -383,6 +394,17 @@ const berries = [
             category: "Gender",
             target: "Male",
             chance: 25,
+        },
+
+        mutation: {
+            parents: [
+                "Enigma Berry",
+                "Wacan Berry"
+            ],
+             mulch: {
+                name: "Humid Mulch",
+                image: "images/Humid_Mulch.png"
+            } 
         }
     },
 
@@ -1653,6 +1675,17 @@ const berries = [
             category: "Gender",
             target: "Female",
             chance: 25,
+        },
+
+        mutation: {
+            parents: [
+                "Enigma Berry",
+                "Kasib Berry"
+            ],
+             mulch: {
+                name: "Peat Mulch",
+                image: "images/Peat_Mulch.png"
+            } 
         }
     },
 
@@ -1765,6 +1798,32 @@ const berries = [
             category: "Shiny",
             chance: 100,
             multiplier: 5
+        },
+
+        mutation: {
+            groups: [
+                {
+                    type: "required",
+                    berries: [
+                        "Pomeg Berry"
+                    ]
+                },
+                {
+                    type: "oneOf",
+                    berries: [
+                        "Tamato Berry",
+                        "Kelpsy Berry",
+                        "Qualot Berry",
+                        "Hondew Berry",
+                        "Grepa Berry"
+                    ]
+                }
+            ],
+
+            mulch: {
+                name: "Loamy Mulch",
+                image: "images/Loamy_Mulch.png"
+            }
         }
     },
 
@@ -1854,6 +1913,32 @@ const berries = [
                     multiplier: 10
                 }
             ]
+        },
+
+        mutation: {
+            groups: [
+                {
+                    type: "required",
+                    berries: [
+                        "Leppa Berry"
+                    ]
+                },
+                {
+                    type: "oneOf",
+                    berries: [
+                        "Figy Berry",
+                        "Wiki Berry",
+                        "Mago Berry",
+                        "Aguav Berry",
+                        "Iapapa Berry"
+                    ]
+                }
+            ],
+
+            mulch: {
+                name: "Humid Mulch",
+                image: "images/humid_mulch.png"
+            }
         }
     },
 
