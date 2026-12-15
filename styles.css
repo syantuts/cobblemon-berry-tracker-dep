@@ -396,3 +396,42 @@ nav a:hover {
     gap: 6px;
     justify-content: center;
 }
+
+.mutation-description {
+    text-align: center;
+}
+
+.mutation-ingredients {
+    margin-bottom: 10px;
+}
+
+.mutation-group {
+    margin-bottom: 6px;
+}
+
+.mutation-options {
+    margin-top: 4px;
+}
+
+.mutation-options div {
+    margin: 2px 0;
+}
+
+.mutation-mulch-container {
+    margin-top: 8px;
+}
+
+.mutation-mulch-container h4 {
+    margin: 0 0 5px 0;
+}
+
+.mutation-mulch-container p {
+    margin: 0;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.mutation-mulch {
+    color: #FCFC54;
+}

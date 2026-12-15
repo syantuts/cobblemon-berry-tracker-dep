@@ -1,3 +1,30 @@
+function createMutationBerrySpan(
+    berryName
+)
+{
+    const parentBerry =
+        berries.find(
+            berry =>
+                berry.name === berryName
+        );
+
+    const image =
+        parentBerry
+            ? parentBerry.image
+            : "";
+
+    return `
+        <span
+            class="mutation-parent"
+            data-image="${image}"
+            data-name="${berryName}">
+
+            ${berryName}
+
+        </span>
+    `;
+}
+
 function renderMutationDescription(
     berry
 )
@@ -9,58 +36,130 @@ function renderMutationDescription(
         `;
     }
 
-    const parents =
-    berry.mutation.parents
-        .map(parent =>
-        {
-            const parentBerry =
-                berries.find(
-                    berry =>
-                        berry.name === parent
-                );
+    let mutationHtml = "";
 
-            const image =
-                parentBerry
-                    ? parentBerry.image
-                    : "";
+    if (
+        berry.mutation.groups
+    )
+    {
+        mutationHtml =
+            berry.mutation.groups
+                .map(group =>
+                {
+                    if (
+                        group.type ===
+                        "required"
+                    )
+                    {
+                        return `
+                            <div class="mutation-group">
 
-            return `
-                <span
-                    class="mutation-parent"
-                    data-image="${image}"
-                    data-name="${parent}">
-                    ${parent}
-                </span>
+                                ${group.berries
+                                    .map(
+                                        createMutationBerrySpan
+                                    )
+                                    .join(" + ")}
+
+                            </div>
+                        `;
+                    }
+
+                    if (
+                        group.type ===
+                        "oneOf"
+                    )
+                    {
+                        return `
+                            <div class="mutation-group">
+
+                                <strong>
+                                    and one of:
+                                </strong>
+
+                                <div class="mutation-options">
+
+                                    ${group.berries
+                                        .map(
+                                            berryName =>
+                                                `
+                                                <div>
+
+                                                    ${createMutationBerrySpan(
+                                                        berryName
+                                                    )}
+
+                                                </div>
+                                            `
+                                        )
+                                        .join("")}
+
+                                </div>
+
+                            </div>
+                        `;
+                    }
+
+                    return "";
+                })
+                .join("");
+    }
+
+    else if (
+        berry.mutation.parents
+    )
+    {
+        mutationHtml =
+            `
+                <div
+                    class="mutation-parents">
+
+                    ${berry.mutation.parents
+                        .map(
+                            createMutationBerrySpan
+                        )
+                        .join(" + ")}
+
+                </div>
             `;
-        })
-        .join(" + ");
+    }
 
     const mulch =
-        `
-        <span
-            class="mutation-mulch"
-            data-image="${berry.mutation.mulch.image}"
-            data-name="${berry.mutation.mulch.name}">
-            ${berry.mutation.mulch.name}
-        </span>
-        `;
+        berry.mutation.mulch
+            ? `
+                <span
+                    class="mutation-mulch"
+                    data-image="${berry.mutation.mulch.image}"
+                    data-name="${berry.mutation.mulch.name}">
 
-    return `
-        <div class="mutation-description">
+                    ${berry.mutation.mulch.name}
 
-            <div class="mutation-parents">
-                ${parents}
-            </div>
+                </span>
+              `
+            : "";
 
-            <div class="mutation-mulch-container">
+   return `
+    <div class="mutation-description">
 
-                <h4>Preferred Mulch</h4>
-                <p>${mulch}</p>
+        <div class="mutation-ingredients">
 
-            </div>
+            ${mutationHtml}
 
         </div>
-    `;
+
+        <div class="mutation-mulch-container">
+
+            <h4>
+                Preferred Mulch:
+            </h4>
+
+            <p>
+                ${mulch}
+            </p>
+
+        </div>
+
+    </div>
+`;
 }
 
 function setupMutationPreviews()
@@ -69,6 +168,11 @@ function setupMutationPreviews()
         document.getElementById(
             "global-tooltip"
         );
+
+    if (!globalTooltip)
+    {
+        return;
+    }
 
     const items =
         document.querySelectorAll(
@@ -87,7 +191,8 @@ function setupMutationPreviews()
                 const image =
                     item.dataset.image;
 
-                globalTooltip.innerHTML = `
+                globalTooltip.innerHTML =
+                    `
                     <div style="text-align:center;">
 
                         <img
@@ -150,10 +255,7 @@ function renderMutationBerries(
         {
             container.innerHTML += `
                 <div
-                    class="berry-card"
-                    data-flavors="${berry.flavors
-                        .map(flavor => flavor.name)
-                        .join(" ")}">
+                    class="berry-card">
 
                     <h3>
                         ${berry.name}
@@ -196,13 +298,17 @@ function renderMutationBerries(
 
                     </div>
 
-                    <p>
+                    <div
+                        class="berry-description">
+
                         ${renderMutationDescription(
                             berry
                         )}
-                    </p>
 
-                    <label class="berry-checkbox">
+                    </div>
+
+                    <label
+                        class="berry-checkbox">
 
                         <input
                             type="checkbox"
@@ -219,15 +325,14 @@ function renderMutationBerries(
     );
 
     setupCheckboxes();
-
     setupTooltips();
-
     setupMutationPreviews();
 }
 
 const mutationBerries =
     berries.filter(
-        berry => berry.mutation
+        berry =>
+            berry.mutation
     );
 
 renderMutationBerries(

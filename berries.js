@@ -110,6 +110,17 @@ const berries = [
             category: "Nature",
             target: "Defense",
             chance: 75,
+        },
+        
+        mutation: {
+            parents: [
+                "Iapapa Berry",
+                "Pinap Berry"
+            ],
+             mulch: {
+                name: "Coarse Mulch",
+                image: "images/Coarse_Mulch.png"
+            } 
         }
     },
 
@@ -132,6 +143,17 @@ const berries = [
             category: "Size",
             amount: -0.5,
             chance: 100,
+        },
+        
+        mutation: {
+            parents: [
+                "Belue Berry",
+                "Coba Berry"
+            ],
+             mulch: {
+                name: "Coarse Mulch",
+                image: "images/Coarse_Mulch.png"
+            } 
         }
     },
 
@@ -200,6 +222,17 @@ const berries = [
             target: "Attack",
             chance: 100,
             amount: 5,
+        },
+
+        mutation: {
+            parents: [
+                "Pamtre Berry",
+                "Kelpsy Berry"
+            ],
+             mulch: {
+                name: "Humid Mulch",
+                image: "images/Humid_Mulch.png"
+            } 
         }
     },
     {
@@ -221,6 +254,17 @@ const berries = [
             category: "Nature",
             target: "Speed",
             chance: 100,
+        },
+
+        mutation: {
+            parents: [
+                "Magost Berry",
+                "Tanga Berry"
+            ],
+             mulch: {
+                name: "Humid Mulch",
+                image: "images/Humid_Mulch.png"
+            } 
         }
     },
 
@@ -266,6 +310,17 @@ const berries = [
             category: "Size",
             amount: +0.5,
             chance: 100,
+        },
+        
+        mutation: {
+            parents: [
+                "Durin Berry",
+                "Charti Berry"
+            ],
+             mulch: {
+                name: "Loamy Mulch",
+                image: "images/Loamy_Mulch.png"
+            } 
         }
     },
 
@@ -292,6 +347,17 @@ const berries = [
             target: "HP",
             chance: 100,
             amount: 5
+        },
+
+        mutation: {
+            parents: [
+                "Spelon Berry",
+                "Chople Berry"
+            ],
+             mulch: {
+                name: "Coarse Mulch",
+                image: "images/Coarse_Mulch.png"
+            } 
         }
     },
 
@@ -341,6 +407,17 @@ const berries = [
         bait: {
             category: "Alpha",
             chance: 2
+        },
+
+        mutation: {
+            parents: [
+                "Lum Berry",
+                "Leppa Berry"
+            ],
+             mulch: {
+                name: "Coarse Mulch",
+                image: "images/Coarse_Mulch.png"
+            } 
         }
     },
 
@@ -363,6 +440,17 @@ const berries = [
             category: "Nature",
             target: "Attack",
             chance: 100
+        },
+
+        mutation: {
+            parents: [
+                "Touga Berry",
+                "Colbur Berry"
+            ],
+             mulch: {
+                name: "Sandy Mulch",
+                image: "images/Sandy_Mulch.png"
+            } 
         }
     },
 
@@ -384,6 +472,17 @@ const berries = [
             category: "Nature",
             target: "Defense",
             chance: 50
+        },
+        
+        mutation: {
+            parents: [
+                "Persim Berry",
+                "Aspear Berry"
+            ],
+             mulch: {
+                name: "Sandy Mulch",
+                image: "images/Sandy_Mulch.png"
+            } 
         }
     },
 
@@ -575,6 +674,17 @@ const berries = [
             target: "Defense",
             amount: 5,
             chance: 100,
+        },
+        
+        mutation: {
+            parents: [
+                "Watmel Berry",
+                "Qualot Berry"
+            ],
+             mulch: {
+                name: "Loamy Mulch",
+                image: "images/Loamy_Mulch.png"
+            } 
         }
     },
 
@@ -586,7 +696,7 @@ const berries = [
         image: "images/Persim_Berry.png",
 
         description:
-            "Hodler is cured if it is confused",
+            "Holder is cured if it is confused",
 
         flavors: [
             { name: "dry", value: 10 },
@@ -802,6 +912,17 @@ const berries = [
             category: "EV",
             target: "Sp. Atk",
             chance: 100,
+        },
+        
+        mutation: {
+            parents: [
+                "Rabuta Berry",
+                "Shuca Berry"
+            ],
+             mulch: {
+                name: "Sandy Mulch",
+                image: "images/Sandy_Mulch.png"
+            } 
         }
     },
 
@@ -824,6 +945,17 @@ const berries = [
             category: "Nature",
             target: "Defense",
             chance: 100,
+        },
+        
+        mutation: {
+            parents: [
+                "Nomel Berry",
+                "Payapa Berry"
+            ],
+             mulch: {
+                name: "Coarse Mulch",
+                image: "images/Coarse_Mulch.png"
+            } 
         }
     },
 
@@ -845,6 +977,17 @@ const berries = [
             category: "Nature",
             target: "Sp. Atk",
             chance: 50,
+        },
+
+        mutation: {
+            parents: [
+                "Persim Berry",
+                "Chesto Berry"
+            ],
+             mulch: {
+                name: "Sandy Mulch",
+                image: "images/Sandy_Mulch.png"
+            } 
         }
     },
 
@@ -866,6 +1009,41 @@ const berries = [
         bait: {
             category: "Hidden Ability",
             chance: 5,
+        },
+
+        mutation: {
+            groups: [
+                {
+                    type: "required",
+                    berries: [
+                        "Hopo Berry"
+                    ]
+                },
+                {
+                    type: "oneOf",
+                    berries: [
+                        "Yache Berry",
+                        "Chople Berry",
+                        "Kebia Berry",
+                        "Shuca Berry",
+                        "Coba Berry",
+                        "Payapa Berry",
+                        "Tanga Berry",
+                        "Charti Berry",
+                        "Kasib Berry",
+                        "Haban Berry",
+                        "Colbur Berry",
+                        "Babiri Berry",
+                        "Chilan Berry",
+                        "Roseli Berry"
+                    ]
+                }
+            ],
+
+            mulch: {
+                name: "Peat Mulch",
+                image: "images/peat_mulch.png"
+            }
         }
     },
 
@@ -961,6 +1139,17 @@ const berries = [
             target: "Speed",
             amount: 5,
             chance: 100,
+        },
+
+        mutation: {
+            parents: [
+                "Spelon Berry",
+                "Tamato Berry"
+            ],
+             mulch: {
+                name: "Sandy Mulch",
+                image: "images/Sandy_Mulch.png"
+            } 
         }
     },
 
@@ -983,6 +1172,17 @@ const berries = [
             category: "Nature",
             target: "Speed",
             chance: 75,
+        },
+
+        mutation: {
+            parents: [
+                "Mago Berry",
+                "Nanab Berry"
+            ],
+             mulch: {
+                name: "Humid Mulch",
+                image: "images/Humid_Mulch.png"
+            } 
         }
     },
 
@@ -1004,6 +1204,17 @@ const berries = [
             category: "Nature",
             target: "Speed",
             chance: 50,
+        },
+
+        mutation: {
+            parents: [
+                "Persim Berry",
+                "Pecha Berry"
+            ],
+             mulch: {
+                name: "Peat Mulch",
+                image: "images/Peat_Mulch.png"
+            } 
         }
     },
 
@@ -1026,6 +1237,17 @@ const berries = [
             category: "EV",
             target: "Speed",
             chance: 100,
+        },
+
+        mutation: {
+            parents: [
+                "Touga Berry",
+                "Occa Berry"
+            ],
+             mulch: {
+                name: "Loamy Mulch",
+                image: "images/Loamy_Mulch.png"
+            } 
         }
     },
 
@@ -1074,6 +1296,32 @@ const berries = [
             effect: "Bite Time",
             chance: 100,
             amount: 100
+        },
+
+        mutation: {
+            groups: [
+                {
+                    type: "required",
+                    berries: [
+                        "Lum Berry"
+                    ]
+                },
+                {
+                    type: "oneOf",
+                    berries: [
+                        "Figy Berry",
+                        "Wiki Berry",
+                        "Mago Berry",
+                        "Aguav Berry",
+                        "Iapapa Berry"
+                    ]
+                }
+            ],
+
+            mulch: {
+                name: "Coarse",
+                image: "images/coarse_mulch.png"
+            }
         }
     },
 
@@ -1129,6 +1377,17 @@ const berries = [
             category: "Nature",
             target: "Sp. Atk",
             chance: 100,
+        },
+
+        mutation: {
+            parents: [
+                "Cornn Berry",
+                "Passho Berry"
+            ],
+             mulch: {
+                name: "Humid Mulch",
+                image: "images/Humid_Mulch.png"
+            } 
         }
     },
 
@@ -1173,6 +1432,17 @@ const berries = [
             category: "Nature",
             target: "Sp. Def",
             chance: 50,
+        },
+        
+        mutation: {
+            parents: [
+                "Persim Berry",
+                "Rawst Berry"
+            ],
+             mulch: {
+                name: "Humid Mulch",
+                image: "images/Humid_Mulch.png"
+            } 
         }
     },
 
@@ -1197,6 +1467,17 @@ const berries = [
             target: "Sp. Def",
             amount: 5,
             chance: 100,
+        },
+        
+        mutation: {
+            parents: [
+                "Belue Berry",
+                "Grepa Berry"
+            ],
+             mulch: {
+                name: "Coarse Mulch",
+                image: "images/Coarse_Mulch.png"
+            } 
         }
     },
 
@@ -1219,6 +1500,17 @@ const berries = [
             category: "Nature",
             target: "Sp. Def",
             chance: 75,
+        },
+        
+        mutation: {
+            parents: [
+                "Aguav Berry",
+                "Wepear Berry"
+            ],
+             mulch: {
+                name: "Sandy Mulch",
+                image: "images/Sandy_Mulch.png"
+            } 
         }
     },
 
@@ -1242,6 +1534,17 @@ const berries = [
             category: "EV",
             target: "Defense",
             chance: 100,
+        },
+
+        mutation: {
+            parents: [
+                "Magost Berry",
+                "Roseli Berry"
+            ],
+             mulch: {
+                name: "Humid Mulch",
+                image: "images/Humid_Mulch.png"
+            } 
         }
     },
 
@@ -1266,6 +1569,32 @@ const berries = [
             category: "Level",
             chance: 100,
             amount: 5
+        },
+
+        mutation: {
+            groups: [
+                {
+                    type: "required",
+                    berries: [
+                        "Oran Berry"
+                    ]
+                },
+                {
+                    type: "oneOf",
+                    berries: [
+                        "Razz Berry",
+                        "Bluk Berry",
+                        "Nanab Berry",
+                        "Wepear Berry",
+                        "Pinap Berry"
+                    ]
+                }
+            ],
+
+            mulch: {
+                name: "Loamy",
+                image: "images/loamy_mulch.png"
+            }
         }
     },
  
@@ -1288,6 +1617,17 @@ const berries = [
             category: "Nature",
             target: "Sp. Def",
             chance: 100,
+        },
+        
+        mutation: {
+            parents: [
+                "Rabuta Berry",
+                "Babiri Berry"
+            ],
+             mulch: {
+                name: "Peat Mulch",
+                image: "images/Peat_Mulch.png"
+            } 
         }
     },
 
@@ -1335,6 +1675,17 @@ const berries = [
             category: "Nature",
             target: "Attack",
             chance: 75,
+        },
+        
+       mutation: {
+            parents: [
+                "Figy Berry",
+                "Razz Berry"
+            ],
+             mulch: {
+                name: "Peat Mulch",
+                image: "images/Peat_Mulch.png"
+            } 
         }
     },
 
@@ -1461,6 +1812,17 @@ const berries = [
             target: "Sp. Atk",
             chance: 100,
             amount: 5
+        },
+        
+        mutation: {
+            parents: [
+                "Durin Berry",
+                "Hondew Berry"
+            ],
+             mulch: {
+                name: "Sandy Mulch",
+                image: "images/Sandy_Mulch.png"
+            } 
         }
     },
 
@@ -1515,6 +1877,17 @@ const berries = [
             category: "EV",
             target: "Sp. Def",
             chance: 100,
+        },
+        
+        mutation: {
+            parents: [
+                "Nomel Berry",
+                "Yache Berry"
+            ],
+             mulch: {
+                name: "Peat Mulch",
+                image: "images/Peat_Mulch.png"
+            } 
         }
     },
 
@@ -1582,6 +1955,17 @@ const berries = [
             category: "Mark",
             multiplier: 5,
             chance: 100,
+        },
+
+        mutation: {
+            parents: [
+                "Pamtre Berry",
+                "Kebia Berry"
+            ],
+             mulch: {
+                name: "Loamy Mulch",
+                image: "images/Loamy_Mulch.png"
+            } 
         }
     },
 
@@ -1617,6 +2001,32 @@ const berries = [
                     multiplier: 10
                 }
             ]
+        },
+
+        mutation: {
+            groups: [
+                {
+                    type: "required",
+                    berries: [
+                        "Oran Berry"
+                    ]
+                },
+                {
+                    type: "oneOf",
+                    berries: [
+                        "Cheri Berry",
+                        "Chesto Berry",
+                        "Pecha Berry",
+                        "Rawst Berry",
+                        "Aspear Berry"
+                    ]
+                }
+            ],
+
+            mulch: {
+                name: "Humid",
+                image: "images/humid_mulch.png"
+            }
         }
     },
 
@@ -1667,6 +2077,17 @@ const berries = [
             category: "Nature",
             target: "Sp. Atk",
             chance: 75,
+        },
+
+        mutation: {
+            parents: [
+                "Wiki Berry",
+                "Bluk Berry"
+            ],
+             mulch: {
+                name: "Loamy Mulch",
+                image: "images/Loamy_Mulch.png"
+            } 
         }
     },
 
@@ -1690,6 +2111,17 @@ const berries = [
             category: "EV",
             target: "Attack",
             chance: 100,
+        },
+
+        mutation: {
+            parents: [
+                "Cornn Berry",
+                "Rindo Berry"
+            ],
+             mulch: {
+                name: "Coarse Mulch",
+                image: "images/Coarse_Mulch.png"
+            } 
         }
     },
 ];
