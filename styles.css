@@ -529,3 +529,90 @@ nav a:hover {
 
     transform: translateY(0);
 }
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1100;
+}
+
+nav {
+    background-color: #15151e;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+}
+
+nav a:hover {
+    background-color: #34324f;
+}
+
+nav a[aria-current="page"] {
+    background-color: #857eff;
+    color: white;
+}
+
+nav a[aria-current="page"]:hover {
+    background-color: #9690ff;
+}
+
+.nav-toggle {
+    display: none;
+    margin-left: auto;
+    background-color: #15151e;
+    color: white;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.nav-toggle:hover {
+    background-color: #34324f;
+}
+
+.nav-chevron {
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+nav.is-open .nav-chevron {
+    transform: rotate(180deg);
+}
+
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1 1 100%;
+        width: 100%;
+        padding: 12px 16px;
+        border-bottom: 1px solid #262538;
+    }
+
+    nav:not(.is-open) a:not([aria-current="page"]) {
+        display: none;
+    }
+
+    nav a[aria-current="page"] {
+        flex: 1 1 100%;
+        padding: 12px 16px;
+        border-bottom: 1px solid #262538;
+    }
+
+    nav.is-open a {
+        flex: 1 1 100%;
+        padding: 12px 16px;
+        border-bottom: 1px solid #262538;
+    }
+
+    nav.is-open a:last-of-type {
+        border-bottom: none;
+    }
+}

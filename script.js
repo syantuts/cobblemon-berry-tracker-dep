@@ -651,6 +651,42 @@ function clearAllProgress()
     );
 }
 
+document.addEventListener("DOMContentLoaded", () => {
+  const header = document.querySelector("header");
+  const nav = header?.querySelector("nav");
+  const toggleBtn = nav?.querySelector(".nav-toggle");
+  const links = Array.from(nav?.querySelectorAll("a") || []);
+
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  links.forEach((link) => {
+    if (link.getAttribute("href") === currentPage) {
+      link.setAttribute("aria-current", "page");
+    }
+  });
+
+  function closeNav() {
+    if (!nav || !toggleBtn) return;
+    nav.classList.remove("is-open");
+    toggleBtn.setAttribute("aria-expanded", "false");
+  }
+
+  if (toggleBtn && nav) {
+    toggleBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const isOpen = nav.classList.toggle("is-open");
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!nav?.classList.contains("is-open")) return;
+    if (!header?.contains(event.target)) {
+      closeNav();
+    }
+  });
+});
+
+
 // =====================
 // Startup
 // =====================

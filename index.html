@@ -1,6 +1,7 @@
 <!doctype html>
 <html>
   <head>
+    <meta charset="UTF-8" />
     <title>Berries Checklist | Cobblemon</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" type="image/png" href="images/Oran_Berry.png" />
@@ -9,7 +10,9 @@
   <body>
     <header>
       <nav title="Nav Bar">
-        <a href="index.html" title="All the Berries!">Home</a>
+        <a href="index.html" title="All the Berries!" aria-current="page"
+          >Home</a
+        >
         <a href="stat.html" title="Berries that involve stats">Stats</a>
         <a href="nature.html" title="Berries that attract specific Natures"
           >Natures</a
@@ -27,6 +30,29 @@
         <a href="mutations.html" title="Mutations Guide and Checklist"
           >Mutations</a
         >
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <svg
+            class="nav-chevron"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.5 6L8 10.5L12.5 6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
       </nav>
     </header>
     <main>
